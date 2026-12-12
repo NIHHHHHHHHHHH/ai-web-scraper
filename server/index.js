@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import { scrape } from "./scrape.js";
 
 const app = express();
 app.use(cors());
@@ -8,6 +9,11 @@ app.use(express.json());
 
 app.get("/", (req, res) => {
   res.send("Server is running");
+});
+
+app.post("/api/summarize", async (req, res) => {
+  const page = await scrape(req.body.url);
+  res.json(page);
 });
 
 const PORT = process.env.PORT || 5000;
