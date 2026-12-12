@@ -13,10 +13,16 @@ app.get("/", (req, res) => {
 });
 
 app.post("/api/summarize", async (req, res) => {
+try{
   const { url } = req.body;
   const page = await scrape(url);
   const summary = await summarize(page.text);
   res.json({url, title: page.title, summary});
+}
+catch(err) {
+    console.error(err);
+    res.status(500).json({ error: "Could not summarize this page. Try another link." });
+  }
 });
 
 const PORT = process.env.PORT || 5000;
