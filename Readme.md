@@ -2,6 +2,8 @@
 
 Paste a webpage URL and get a short AI summary.
 
+**Live demo:** https://ai-web-scraper-black.vercel.app
+
 ## Tech Stack
 React, Vite, Tailwind CSS, Node.js, Express, Cheerio, Google Gemini API
 
